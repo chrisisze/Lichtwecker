@@ -7,7 +7,7 @@ concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -43,3 +43,10 @@ jobs:
           name: Lichtwecker-1.4.${{ github.run_number }}
           path: Lichtwecker-*.apk
           retention-days: 90
+      - name: Als Release zum Herunterladen aufs Handy
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.4.$VERSION_CODE" Lichtwecker-*.apk --repo "$GITHUB_REPOSITORY" \
+            --title "Lichtwecker 1.4.$VERSION_CODE" --notes "APK auf dem Handy öffnen und installieren." --latest
