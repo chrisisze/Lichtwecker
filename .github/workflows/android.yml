@@ -1,0 +1,45 @@
+name: android
+# Baut die App bei jedem Push und legt die signierte APK als Artefakt ab.
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Android-SDK ergänzen
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Signierschlüssel
+        env:
+          KEYSTORE_BASE64: ${{ secrets.STUFENWECKER_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "Geheimnis STUFENWECKER_KEYSTORE_BASE64 fehlt"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/stufenwecker.jks"
+      - name: Tests und Bau
+        env:
+          STUFENWECKER_KEYSTORE: ${{ runner.temp }}/stufenwecker.jks
+          STUFENWECKER_KEYSTORE_PASSWORD: ${{ secrets.STUFENWECKER_KEYSTORE_PASSWORD }}
+          STUFENWECKER_KEY_ALIAS: stufenwecker
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testReleaseUnitTest assembleRelease -PversionCode="$((VERSION_CODE + 4))" -PversionName="1.4.$VERSION_CODE"
+          cp app/build/outputs/apk/release/app-release.apk "Stufenwecker-1.4.$VERSION_CODE.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stufenwecker-1.4.${{ github.run_number }}
+          path: Stufenwecker-*.apk
+          retention-days: 90

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Stufenwecker" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+    <style name="Theme.Stufenwecker.Alarm" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night_background</item>
+    </style>
+</resources>
