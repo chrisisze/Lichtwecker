@@ -27,11 +27,11 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.LICHTWECKER_KEYSTORE_BASE64 }}
         run: |
-          test -n "$KEYSTORE_BASE64" || { echo "Geheimnis LICHTWECKER_KEYSTORE_BASE64 fehlt"; exit 1; }
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::warning::Kein eigener Signierschlüssel, baue mit Debug-Schlüssel"; exit 0; fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/lichtwecker.jks"
+          echo "LICHTWECKER_KEYSTORE=$RUNNER_TEMP/lichtwecker.jks" >> "$GITHUB_ENV"
       - name: Tests und Bau
         env:
-          LICHTWECKER_KEYSTORE: ${{ runner.temp }}/lichtwecker.jks
           LICHTWECKER_KEYSTORE_PASSWORD: ${{ secrets.LICHTWECKER_KEYSTORE_PASSWORD }}
           LICHTWECKER_KEY_ALIAS: stufenwecker
         run: |
