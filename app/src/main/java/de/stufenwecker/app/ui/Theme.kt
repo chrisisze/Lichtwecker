@@ -54,7 +54,7 @@ private val Warm = lightColorScheme(
 )
 
 @Composable
-fun StufenweckerTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = Warm, content = content)
+fun LichtweckerTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = Warm, content = content)
 
 /** Abschnitt mit Überschrift, wie in den Einstellungen. */
 @Composable

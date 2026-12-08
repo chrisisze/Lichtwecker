@@ -1,10 +1,10 @@
-# Stufenwecker
+# Lichtwecker
 
 Android-Wecker mit Lichtwecker: Philips-Hue-Lampen simulieren vor der Weckzeit einen Sonnenaufgang, dann klingelt
 das Handy und wird langsam lauter. Neu: die Tado-Heizung (ältere Generation, V3+) startet vor dem Klingeln und heizt
 den gewählten Raum vor.
 
-Der Quellcode wurde im Dezember 2026 aus der installierten Version 1.3 (APK) zurückgewonnen und neu aufgeschrieben;
+Früher hieß die App „Stufenwecker“. Der Quellcode wurde im Dezember 2026 aus der installierten Version 1.3 (APK) zurückgewonnen und neu aufgeschrieben;
 Verhalten, Texte und Speicherformat entsprechen der alten App.
 
 ## Aufbau
@@ -25,4 +25,4 @@ Verhalten, Texte und Speicherformat entsprechen der alten App.
 ## Bauen
 
 GitHub Actions baut bei jedem Push (`.github/workflows/android.yml`) und legt die signierte APK als Artefakt ab.
-Nötige Geheimnisse: `STUFENWECKER_KEYSTORE_BASE64`, `STUFENWECKER_KEYSTORE_PASSWORD`.
+Nötige Geheimnisse: `LICHTWECKER_KEYSTORE_BASE64`, `LICHTWECKER_KEYSTORE_PASSWORD`.

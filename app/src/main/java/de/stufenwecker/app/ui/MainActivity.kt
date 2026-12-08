@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 33) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         Scheduler.rescheduleAll(this)
         setContent {
-            StufenweckerTheme {
+            LichtweckerTheme {
                 // einfacher Stapel: "main", "edit/<id>", "settings", "hue", "lights", "tado"
                 var stack by rememberSaveable { mutableStateOf(listOf("main")) }
                 val top = stack.last()

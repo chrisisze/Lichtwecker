@@ -9,7 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
-class StufenweckerApp : Application() {
+class LichtweckerApp : Application() {
     override fun onCreate() {
         super.onCreate()
         // geräteverschlüsselter Speicher: Wecker klingeln auch nach einem Neustart vor dem Entsperren

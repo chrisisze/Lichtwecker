@@ -3,7 +3,7 @@ package de.stufenwecker.app.schedule
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import de.stufenwecker.app.StufenweckerApp
+import de.stufenwecker.app.LichtweckerApp
 import de.stufenwecker.app.hue.HueActions
 import de.stufenwecker.app.service.Phase
 import de.stufenwecker.app.service.SessionState
@@ -23,7 +23,7 @@ class AlarmReceiver : BroadcastReceiver() {
             Scheduler.ACTION_HEAT -> {
                 if (alarmId < 0) return
                 val pending = goAsync()
-                StufenweckerApp.scope.launch {
+                LichtweckerApp.scope.launch {
                     try {
                         TadoHeater.heatForAlarm(context.applicationContext, alarmId, wake)
                     } finally {
@@ -44,7 +44,7 @@ class ActionReceiver : BroadcastReceiver() {
             }
             ACTION_TOGGLE_LIGHTS -> {
                 val pending = goAsync()
-                StufenweckerApp.scope.launch {
+                LichtweckerApp.scope.launch {
                     try {
                         HueActions.toggle(context.applicationContext)
                     } finally {

@@ -50,7 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import de.stufenwecker.app.StufenweckerApp
+import de.stufenwecker.app.LichtweckerApp
 import de.stufenwecker.app.TimeFormat
 import de.stufenwecker.app.data.Alarm
 import de.stufenwecker.app.data.AlarmStore
@@ -81,11 +81,11 @@ fun MainScreen(onEdit: (Int) -> Unit, onSettings: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Stufenwecker") },
+                title = { Text("Lichtwecker") },
                 actions = {
                     if (settings.hue.isReady) {
                         FilledTonalButton(enabled = !busy, onClick = {
-                            StufenweckerApp.scope.launch { HueActions.toggle(context.applicationContext) }
+                            LichtweckerApp.scope.launch { HueActions.toggle(context.applicationContext) }
                         }) { Text("💡 Licht") }
                     }
                     IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = "Einstellungen") }
@@ -193,7 +193,7 @@ private fun permissionCards(context: Context, @Suppress("UNUSED_PARAMETER") refr
     if (pm != null && !pm.isIgnoringBatteryOptimizations(context.packageName)) {
         cards += "battery" to {
             WarnCard("Akku nicht einschränken",
-                "Manche Hersteller (z. B. Samsung, Xiaomi, Huawei) beenden Apps zusätzlich. Stelle in den App-Einstellungen den Akku für Stufenwecker auf „Nicht eingeschränkt“. Dann erreichen Licht und Heizung auch morgens das WLAN.") {
+                "Manche Hersteller (z. B. Samsung, Xiaomi, Huawei) beenden Apps zusätzlich. Stelle in den App-Einstellungen den Akku für Lichtwecker auf „Nicht eingeschränkt“. Dann erreichen Licht und Heizung auch morgens das WLAN.") {
                 @Suppress("BatteryLife")
                 context.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + context.packageName)))
             }

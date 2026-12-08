@@ -61,7 +61,7 @@ private fun AlarmScreen(onClose: () -> Unit) {
     val phase = session?.phase ?: Phase.NONE
     val colors = if (phase == Phase.RING) listOf(Color(0xFF3B1E54), Color(0xFFE8613C), Color(0xFFFFC46B))
     else listOf(Color(0xFF0F1230), Color(0xFF2B2659), Color(0xFF8C4A5E))
-    val title = when (phase) { Phase.NONE -> "Stufenwecker"; Phase.SUNRISE -> "🌅 Sonnenaufgang"; Phase.RING -> "⏰ Aufwachen!" }
+    val title = when (phase) { Phase.NONE -> "Lichtwecker"; Phase.SUNRISE -> "🌅 Sonnenaufgang"; Phase.RING -> "⏰ Aufwachen!" }
     val subtitle = session?.let { s ->
         when {
             s.isTest -> "Probelauf"

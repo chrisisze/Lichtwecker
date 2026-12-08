@@ -2,7 +2,7 @@ package de.stufenwecker.app.schedule
 
 import android.content.Context
 import android.app.NotificationManager
-import de.stufenwecker.app.StufenweckerApp
+import de.stufenwecker.app.LichtweckerApp
 import de.stufenwecker.app.TimeFormat
 import de.stufenwecker.app.data.Alarm
 import de.stufenwecker.app.data.AlarmStore
@@ -24,7 +24,7 @@ object Alarms {
         val settings = SettingsStore.current
         if (!shouldDimOnSet(settings)) return
         val app = context.applicationContext
-        StufenweckerApp.scope.launch { HueActions.lightsOff(app, settings, 10_000L) }
+        LichtweckerApp.scope.launch { HueActions.lightsOff(app, settings, 10_000L) }
     }
 
     /** Speichert einen Wecker, beendet einen laufenden Ablauf dazu und nimmt das Schlummern weg. */

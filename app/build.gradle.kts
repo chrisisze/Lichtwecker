@@ -9,7 +9,7 @@ val code = providers.gradleProperty("versionCode").orNull?.toInt() ?: 5
 val name = providers.gradleProperty("versionName").orNull ?: "1.4"
 
 // Signierschlüssel nur aus der Umgebung (GitHub-Geheimnisse), nie aus dem Repo
-val keystorePath: String? = System.getenv("STUFENWECKER_KEYSTORE")
+val keystorePath: String? = System.getenv("LICHTWECKER_KEYSTORE")
 
 android {
     namespace = "de.stufenwecker.app"
@@ -27,9 +27,9 @@ android {
         if (keystorePath != null) {
             create("release") {
                 storeFile = file(keystorePath)
-                storePassword = System.getenv("STUFENWECKER_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("STUFENWECKER_KEY_ALIAS")
-                keyPassword = System.getenv("STUFENWECKER_KEYSTORE_PASSWORD")
+                storePassword = System.getenv("LICHTWECKER_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("LICHTWECKER_KEY_ALIAS")
+                keyPassword = System.getenv("LICHTWECKER_KEYSTORE_PASSWORD")
             }
         }
     }

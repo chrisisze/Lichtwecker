@@ -25,21 +25,21 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Signierschlüssel
         env:
-          KEYSTORE_BASE64: ${{ secrets.STUFENWECKER_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.LICHTWECKER_KEYSTORE_BASE64 }}
         run: |
-          test -n "$KEYSTORE_BASE64" || { echo "Geheimnis STUFENWECKER_KEYSTORE_BASE64 fehlt"; exit 1; }
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/stufenwecker.jks"
+          test -n "$KEYSTORE_BASE64" || { echo "Geheimnis LICHTWECKER_KEYSTORE_BASE64 fehlt"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/lichtwecker.jks"
       - name: Tests und Bau
         env:
-          STUFENWECKER_KEYSTORE: ${{ runner.temp }}/stufenwecker.jks
-          STUFENWECKER_KEYSTORE_PASSWORD: ${{ secrets.STUFENWECKER_KEYSTORE_PASSWORD }}
-          STUFENWECKER_KEY_ALIAS: stufenwecker
+          LICHTWECKER_KEYSTORE: ${{ runner.temp }}/lichtwecker.jks
+          LICHTWECKER_KEYSTORE_PASSWORD: ${{ secrets.LICHTWECKER_KEYSTORE_PASSWORD }}
+          LICHTWECKER_KEY_ALIAS: stufenwecker
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon testReleaseUnitTest assembleRelease -PversionCode="$((VERSION_CODE + 4))" -PversionName="1.4.$VERSION_CODE"
-          cp app/build/outputs/apk/release/app-release.apk "Stufenwecker-1.4.$VERSION_CODE.apk"
+          cp app/build/outputs/apk/release/app-release.apk "Lichtwecker-1.4.$VERSION_CODE.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Stufenwecker-1.4.${{ github.run_number }}
-          path: Stufenwecker-*.apk
+          name: Lichtwecker-1.4.${{ github.run_number }}
+          path: Lichtwecker-*.apk
           retention-days: 90

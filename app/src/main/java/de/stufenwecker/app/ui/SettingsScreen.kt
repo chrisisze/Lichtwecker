@@ -36,7 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import de.stufenwecker.app.StufenweckerApp
+import de.stufenwecker.app.LichtweckerApp
 import de.stufenwecker.app.TimeFormat
 import de.stufenwecker.app.data.AlarmStore
 import de.stufenwecker.app.data.EndScene
@@ -92,7 +92,7 @@ fun SettingsScreen(onBack: () -> Unit, onHueSetup: () -> Unit, onHueLights: () -
                     NavRow("Lampen fürs Aufwachen",
                         s.hue.lights.takeIf { it.isNotEmpty() }?.joinToString(", ") { it.name } ?: "Noch keine ausgewählt", onHueLights)
                     SwitchRow("Licht-Knopf auf den Startbildschirm",
-                        "Mini-Widget in App-Icon-Größe: ein Tipp schaltet diese Lampen an oder aus. Lange auf den Startbildschirm tippen → Widgets → Stufenwecker → „Licht an/aus“",
+                        "Mini-Widget in App-Icon-Größe: ein Tipp schaltet diese Lampen an oder aus. Lange auf den Startbildschirm tippen → Widgets → Lichtwecker → „Licht an/aus“",
                         checked = true, enabled = false) {}
                     SwitchRow("Licht aus beim Wecker stellen",
                         "Stellst du einen Wecker oder schaltest ihn ein, gehen diese Lampen in 10 Sekunden langsam aus.",
@@ -141,7 +141,7 @@ fun SettingsScreen(onBack: () -> Unit, onHueSetup: () -> Unit, onHueLights: () -
                         onPlus = { update { it.copy(tado = it.tado.copy(durationMin = (it.tado.durationMin + 15).coerceAtMost(360))) } })
                     if (s.tado.leadMin == s.lightLeadMin) Hint("Startet zusammen mit dem Sonnenaufgang.")
                     OutlinedButton(onClick = {
-                        StufenweckerApp.scope.launch { TadoHeater.heatNow(context.applicationContext, "Test") }
+                        LichtweckerApp.scope.launch { TadoHeater.heatNow(context.applicationContext, "Test") }
                     }) { Text("Jetzt heizen (Test)") }
                 }
                 if (lastTado.isNotBlank()) Hint("Zuletzt – $lastTado")
@@ -189,12 +189,12 @@ fun SettingsScreen(onBack: () -> Unit, onHueSetup: () -> Unit, onHueLights: () -
                     }
                     if (s.hue.isReady) {
                         OutlinedButton(onClick = {
-                            StufenweckerApp.scope.launch { HueActions.lightsOff(context.applicationContext, SettingsStore.current) }
+                            LichtweckerApp.scope.launch { HueActions.lightsOff(context.applicationContext, SettingsStore.current) }
                         }) { Text("Lampen aus") }
                     }
                 }
             }
-            Hint("Manche Hersteller (z. B. Samsung, Xiaomi, Huawei) beenden Apps zusätzlich. Stelle in den App-Einstellungen den Akku für Stufenwecker auf „Nicht eingeschränkt“.")
+            Hint("Manche Hersteller (z. B. Samsung, Xiaomi, Huawei) beenden Apps zusätzlich. Stelle in den App-Einstellungen den Akku für Lichtwecker auf „Nicht eingeschränkt“.")
         }
     }
 }

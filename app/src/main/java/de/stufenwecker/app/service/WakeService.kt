@@ -49,13 +49,13 @@ class WakeService : Service() {
     private fun acquireLocks() {
         if (wakeLock == null) {
             wakeLock = getSystemService(PowerManager::class.java)
-                ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Stufenwecker:Ablauf")
+                ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Lichtwecker:Ablauf")
                 ?.apply { setReferenceCounted(false); acquire(3 * 60 * 60 * 1000L) }
         }
         if (wifiLock == null) {
             @Suppress("DEPRECATION")
             wifiLock = applicationContext.getSystemService(WifiManager::class.java)
-                ?.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "Stufenwecker:Hue")
+                ?.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "Lichtwecker:Hue")
                 ?.apply { setReferenceCounted(false); acquire() }
         }
     }
@@ -84,7 +84,7 @@ class WakeService : Service() {
         val alarmId = intent?.getIntExtra("alarmId", -1) ?: -1
         val wake = intent?.getLongExtra("wake", 0L) ?: 0L
         val started = foregroundId != 0 || foreground(Notifications.ID_STATUS,
-            Notifications.status(this, "Stufenwecker", "Wecker wird vorbereitet …", false))
+            Notifications.status(this, "Lichtwecker", "Wecker wird vorbereitet …", false))
         if (!started) {
             if (action == ACTION_PHASE && phase == Phase.RING) Notifications.backup(this, alarmId, wake)
             stopSelf(startId)

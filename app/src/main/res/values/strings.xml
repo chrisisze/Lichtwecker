@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Stufenwecker</string>
+    <string name="app_name">Lichtwecker</string>
     <string name="widget_description">Schaltet die Aufwach-Lampen mit einem Tipp an oder aus.</string>
     <string name="widget_label">Licht</string>
     <string name="widget_name">Licht an/aus</string>
