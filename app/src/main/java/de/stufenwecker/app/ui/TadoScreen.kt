@@ -118,8 +118,9 @@ fun TadoScreen(onBack: () -> Unit) {
                             CircularProgressIndicator()
                             Text("Warte auf deine Zustimmung bei Tado …")
                         }
+                        val url = waitingUrl.orEmpty()
                         TextButton(onClick = {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(waitingUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         }) { Text("Tado-Seite erneut öffnen") }
                         TextButton(onClick = { loginJob?.cancel(); waitingUrl = null }) { Text("Abbrechen") }
                     } else {

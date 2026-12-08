@@ -90,7 +90,7 @@ class WakeService : Service() {
             stopSelf(startId)
             return START_NOT_STICKY
         }
-        val redelivery = flags and START_FLAG_REDELIVERY != 0
+        val redelivery = (flags and START_FLAG_REDELIVERY) != 0
         when (action) {
             ACTION_PHASE -> if (phase != null) onPhase(alarmId, wake, phase)
             ACTION_SNOOZE -> if (!redelivery) onSnooze()

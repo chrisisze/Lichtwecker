@@ -145,7 +145,7 @@ fun EditAlarmScreen(alarmId: Int, onBack: () -> Unit, onSettings: () -> Unit) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Planner.dayNames.forEachIndexed { i, name ->
                         val bit = 1 shl i
-                        FilterChip(selected = days and bit != 0, onClick = { days = days xor bit }, label = { Text(name) })
+                        FilterChip(selected = (days and bit) != 0, onClick = { days = days xor bit }, label = { Text(name) })
                     }
                 }
                 Hint(if (days == 0) "Einmalig – an keinem Tag wiederholen" else "Wiederholen: " + Planner.daysLabel(days))

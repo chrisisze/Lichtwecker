@@ -26,9 +26,9 @@ object Planner {
         val parts = mutableListOf<String>()
         var i = 0
         while (i < 7) {
-            if ((1 shl i) and mask == 0) { i++; continue }
+            if (((1 shl i) and mask) == 0) { i++; continue }
             var end = i
-            while (end + 1 < 7 && (1 shl (end + 1)) and mask != 0) end++
+            while (end + 1 < 7 && ((1 shl (end + 1)) and mask) != 0) end++
             parts += when (end - i) {
                 0 -> dayNames[i]
                 1 -> "${dayNames[i]}, ${dayNames[end]}"
@@ -46,7 +46,7 @@ object Planner {
         var date = Instant.ofEpochMilli(from).atZone(zone).toLocalDate()
         repeat(9) {
             val bit = 1 shl (date.dayOfWeek.value - 1)
-            if (alarm.days == 0 || bit and alarm.days != 0) {
+            if (alarm.days == 0 || (bit and alarm.days) != 0) {
                 val at = ZonedDateTime.of(date, time, zone).toInstant().toEpochMilli()
                 if (at > from) return at
             }
