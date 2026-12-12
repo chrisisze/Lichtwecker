@@ -1,5 +1,13 @@
 # Lichtwecker
 
+## Aufs Handy installieren
+
+**[Lichtwecker.apk herunterladen](https://github.com/chrisisze/Lichtwecker/releases/latest/download/Lichtwecker.apk)** (immer die neueste Version)
+
+1. Den Link oben auf dem Handy öffnen (bei GitHub angemeldet, das Repo ist privat).
+2. Die heruntergeladene Datei antippen und „Installieren“ wählen. Fragt Android, ob der Browser Apps installieren darf: erlauben.
+3. Läuft noch der alte Stufenwecker, den vorher deinstallieren (andere Signatur).
+
 Android-Wecker mit Lichtwecker: Philips-Hue-Lampen simulieren vor der Weckzeit einen Sonnenaufgang, dann klingelt
 das Handy und wird langsam lauter. Neu: die Tado-Heizung (ältere Generation, V3+) startet vor dem Klingeln und heizt
 den gewählten Raum vor.

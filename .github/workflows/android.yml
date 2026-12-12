@@ -48,5 +48,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v1.4.$VERSION_CODE" Lichtwecker-*.apk --repo "$GITHUB_REPOSITORY" \
+          cp Lichtwecker-*.apk Lichtwecker.apk
+          gh release create "v1.4.$VERSION_CODE" Lichtwecker.apk --repo "$GITHUB_REPOSITORY" \
             --title "Lichtwecker 1.4.$VERSION_CODE" --notes "APK auf dem Handy öffnen und installieren." --latest
