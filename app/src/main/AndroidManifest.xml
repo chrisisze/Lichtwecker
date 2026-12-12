@@ -76,6 +76,18 @@
         </receiver>
 
         <receiver
+            android:name=".ui.widget.TadoWidget"
+            android:exported="true"
+            android:label="@string/tado_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tado_widget_info" />
+        </receiver>
+
+        <receiver
             android:name=".schedule.BootReceiver"
             android:directBootAware="true"
             android:exported="true">
