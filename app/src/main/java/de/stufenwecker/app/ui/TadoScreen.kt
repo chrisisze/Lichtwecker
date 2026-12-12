@@ -62,6 +62,9 @@ fun TadoScreen(onBack: () -> Unit) {
     var homes by remember { mutableStateOf<List<TadoClient.Home>>(emptyList()) }
     var homeId by remember { mutableIntStateOf(client.homeId) }
     var zonesRound by remember { mutableIntStateOf(0) }
+    var homesRound by remember { mutableIntStateOf(0) }
+    var homesLoading by remember { mutableStateOf(false) }
+    var homesError by remember { mutableStateOf<String?>(null) }
 
     fun login() {
         error = null
@@ -78,7 +81,9 @@ fun TadoScreen(onBack: () -> Unit) {
                     if (System.currentTimeMillis() > deadline) throw IllegalStateException("Anmeldung abgelaufen, bitte nochmal von vorn")
                 }
                 waitingUrl = null
+                homeId = client.homeId
                 connected = true
+                homesRound++
                 zonesRound++
             } catch (e: CancellationException) {
                 throw e
@@ -89,9 +94,19 @@ fun TadoScreen(onBack: () -> Unit) {
         }
     }
 
-    LaunchedEffect(connected) {
+    LaunchedEffect(connected, homesRound) {
         if (!connected) return@LaunchedEffect
-        homes = try { client.homes() } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() }
+        homesLoading = true
+        homesError = null
+        try {
+            homes = client.homes()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            homesError = e.message ?: "Zuhause konnten nicht geladen werden"
+        } finally {
+            homesLoading = false
+        }
     }
 
     LaunchedEffect(connected, zonesRound, homeId) {
@@ -135,23 +150,42 @@ fun TadoScreen(onBack: () -> Unit) {
                     }
                 }
             } else {
-                if (homes.size > 1) {
-                    SectionCard("Zuhause") {
-                        Hint("Dein Tado-Konto hat mehrere Zuhause. Wähle das, in dem geheizt werden soll.")
-                        homes.forEach { home ->
-                            Row(Modifier.fillMaxWidth().clickable {
-                                if (home.id != homeId) {
-                                    client.selectHome(home)
-                                    // der Raum gehört zum alten Zuhause: neu wählen
-                                    SettingsStore.update { it.copy(tado = it.tado.copy(zoneId = -1, zoneName = "", enabled = false)) }
-                                    Scheduler.rescheduleAll(context)
-                                    homeId = home.id
+                SectionCard("Zuhause") {
+                    val current = homes.firstOrNull { it.id == homeId }?.name ?: client.homeName.ifBlank { "Zuhause $homeId" }
+                    Text("Aktuell: $current", style = MaterialTheme.typography.bodyLarge)
+                    when {
+                        homesLoading -> CircularProgressIndicator()
+                        homesError != null -> Text(homesError.orEmpty(), color = MaterialTheme.colorScheme.error)
+                        homes.size > 1 -> {
+                            Hint("Wähle das Zuhause, in dem geheizt werden soll.")
+                            homes.forEach { home ->
+                                Row(Modifier.fillMaxWidth().clickable {
+                                    if (home.id != homeId) {
+                                        client.selectHome(home)
+                                        // der Raum gehört zum alten Zuhause: neu wählen
+                                        SettingsStore.update { it.copy(tado = it.tado.copy(zoneId = -1, zoneName = "", enabled = false)) }
+                                        Scheduler.rescheduleAll(context)
+                                        homeId = home.id
+                                    }
+                                }, verticalAlignment = Alignment.CenterVertically) {
+                                    RadioButton(selected = homeId == home.id, onClick = null)
+                                    Text(home.name, Modifier.padding(start = 8.dp))
                                 }
-                            }, verticalAlignment = Alignment.CenterVertically) {
-                                RadioButton(selected = homeId == home.id, onClick = null)
-                                Text(home.name, Modifier.padding(start = 8.dp))
                             }
                         }
+                        else -> Hint("In diesem Tado-Konto gibt es nur dieses eine Zuhause. Ist es das falsche, melde dich mit dem anderen Tado-Konto an (vorher im Browser bei Tado abmelden).")
+                    }
+                    Row {
+                        TextButton(onClick = { homesRound++ }) { Text("Zuhause neu laden") }
+                        TextButton(onClick = {
+                            client.disconnect()
+                            SettingsStore.update { it.copy(tado = it.tado.copy(zoneId = -1, zoneName = "", enabled = false)) }
+                            Scheduler.rescheduleAll(context)
+                            homes = emptyList()
+                            zones = null
+                            connected = false
+                            login()
+                        }) { Text("Anderes Konto") }
                     }
                 }
                 SectionCard("Raum zum Vorheizen") {
