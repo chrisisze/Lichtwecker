@@ -89,6 +89,10 @@ class TadoClient(context: Context) {
         call("DELETE", "$API/homes/$homeId/zones/$zoneId/overlay", null, null, bearer())
     }
 
+    /** Messwerte eines Tages (yyyy-MM-dd): Raumtemperatur und Luftfeuchtigkeit etwa alle 15 Minuten, eine Anfrage. */
+    suspend fun dayReport(zoneId: Int, date: String): String =
+        call("GET", "$API/homes/$homeId/zones/$zoneId/dayReport?date=$date", null, null, bearer())
+
     private suspend fun bearer(): String {
         if (System.currentTimeMillis() > prefs.getLong(EXPIRES, 0L) - 60_000L) {
             val refresh = prefs.getString(REFRESH, null) ?: throw IOException("Tado ist nicht verbunden")

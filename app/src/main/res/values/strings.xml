@@ -4,4 +4,8 @@
     <string name="widget_description">Schaltet die Aufwach-Lampen mit einem Tipp an oder aus.</string>
     <string name="widget_label">Licht</string>
     <string name="widget_name">Licht an/aus</string>
+    <string name="tado_widget_name">Raumklima (Tado)</string>
+    <string name="tado_widget_label">Raumklima</string>
+    <string name="tado_widget_description">Temperatur und Luftfeuchtigkeit der letzten 24 Stunden aus Tado.</string>
+    <string name="tado_widget_hint">Tippen zum Aktualisieren</string>
 </resources>
