@@ -59,6 +59,8 @@ fun TadoScreen(onBack: () -> Unit) {
     var loginJob by remember { mutableStateOf<Job?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var zones by remember { mutableStateOf<List<TadoClient.Zone>?>(null) }
+    var homes by remember { mutableStateOf<List<TadoClient.Home>>(emptyList()) }
+    var homeId by remember { mutableIntStateOf(client.homeId) }
     var zonesRound by remember { mutableIntStateOf(0) }
 
     fun login() {
@@ -87,7 +89,12 @@ fun TadoScreen(onBack: () -> Unit) {
         }
     }
 
-    LaunchedEffect(connected, zonesRound) {
+    LaunchedEffect(connected) {
+        if (!connected) return@LaunchedEffect
+        homes = try { client.homes() } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() }
+    }
+
+    LaunchedEffect(connected, zonesRound, homeId) {
         if (!connected) return@LaunchedEffect
         zones = null
         zones = try {
@@ -128,6 +135,25 @@ fun TadoScreen(onBack: () -> Unit) {
                     }
                 }
             } else {
+                if (homes.size > 1) {
+                    SectionCard("Zuhause") {
+                        Hint("Dein Tado-Konto hat mehrere Zuhause. Wähle das, in dem geheizt werden soll.")
+                        homes.forEach { home ->
+                            Row(Modifier.fillMaxWidth().clickable {
+                                if (home.id != homeId) {
+                                    client.selectHome(home)
+                                    // der Raum gehört zum alten Zuhause: neu wählen
+                                    SettingsStore.update { it.copy(tado = it.tado.copy(zoneId = -1, zoneName = "", enabled = false)) }
+                                    Scheduler.rescheduleAll(context)
+                                    homeId = home.id
+                                }
+                            }, verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(selected = homeId == home.id, onClick = null)
+                                Text(home.name, Modifier.padding(start = 8.dp))
+                            }
+                        }
+                    }
+                }
                 SectionCard("Raum zum Vorheizen") {
                     Hint("Dieser Raum wird vor jedem Wecker geheizt. Temperatur und Vorlauf stellst du in den Einstellungen ein.")
                     when (val list = zones) {

@@ -21,10 +21,12 @@ class TadoClient(context: Context) {
 
     data class DeviceLogin(val deviceCode: String, val url: String, val userCode: String?, val intervalSec: Int, val expiresInSec: Int)
     data class Zone(val id: Int, val name: String)
+    data class Home(val id: Int, val name: String)
 
     class HttpError(val status: Int, val body: String) : IOException("Tado meldet Fehler $status")
 
     val isConnected: Boolean get() = prefs.getString(REFRESH, null) != null && homeId >= 0
+    val isLoggedIn: Boolean get() = prefs.getString(REFRESH, null) != null
     val homeId: Int get() = prefs.getInt(HOME, -1)
     val homeName: String get() = prefs.getString(HOME_NAME, "") ?: ""
 
@@ -46,10 +48,20 @@ class TadoClient(context: Context) {
             throw IOException("Anmeldung abgelaufen oder abgelehnt, bitte nochmal von vorn")
         }
         store(a)
-        val homes = JSONObject(call("GET", "$API/me", null, null, bearer())).optJSONArray("homes")
-        val home = homes?.optJSONObject(0) ?: throw IOException("Kein Zuhause im Tado-Konto")
-        prefs.edit().putInt(HOME, home.getInt("id")).putString(HOME_NAME, home.optString("name")).commit()
+        val home = homes().firstOrNull() ?: throw IOException("Kein Zuhause im Tado-Konto")
+        selectHome(home)
         return true
+    }
+
+    /** Alle Zuhause des Tado-Kontos. */
+    suspend fun homes(): List<Home> {
+        val arr = JSONObject(call("GET", "$API/me", null, null, bearer())).optJSONArray("homes") ?: JSONArray()
+        return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }
+            .map { Home(it.getInt("id"), it.optString("name").ifBlank { "Zuhause ${it.getInt("id")}" }) }
+    }
+
+    fun selectHome(home: Home) {
+        prefs.edit().putInt(HOME, home.id).putString(HOME_NAME, home.name).commit()
     }
 
     fun disconnect() {
